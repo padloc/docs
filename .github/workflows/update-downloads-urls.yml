@@ -1,48 +1,64 @@
 name: Update Downloads URLs
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        type: string
-        description: "Version (semver) for the latest release."
-        default: "0.0.1"
-        required: true
+    workflow_dispatch:
+        inputs:
+            version:
+                type: string
+                description: "Version (semver) for the latest release."
+                default: "0.0.1"
+                required: true
+
+concurrency:
+    group: update-downloads
+    cancel-in-progress: false
+
+permissions:
+    actions: write
+    contents: write
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+    build:
+        runs-on: ubuntu-latest
 
-    env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      VERSION: ${{ github.event.inputs.version }}
+        env:
+            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            VERSION: ${{ inputs.version }}
 
-    steps:
-      - uses: actions/checkout@v3
+        steps:
+            - uses: actions/checkout@v3
 
-      - uses: actions/setup-node@v3
-        with:
-          node-version-file: ".nvmrc"
+            - uses: actions/setup-node@v3
+              with:
+                  node-version-file: ".nvmrc"
 
-      - uses: actions/cache@v3
-        with:
-          path: |
-            ~/.npm
-            ~/.nvm
-            node_modules
-          key: ${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+            - uses: actions/cache@v3
+              with:
+                  path: |
+                      ~/.npm
+                      ~/.nvm
+                      node_modules
+                  key: ${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
-      - name: Install dependencies
-        run: |
-          npm ci
+            - name: Install dependencies
+              run: |
+                  npm ci
 
-      - name: Update downloads.json
-        run: |
-          npm run update-downloads-urls ${{ env.VERSION }}
+            - name: Update downloads.json
+              run: |
+                  curl --fail-with-body --silent --show-error \
+                    "https://api.github.com/repos/padloc/padloc/releases/latest" > "$RUNNER_TEMP/release-assets.json"
+                  jq -e --arg tag "v$VERSION" '.tag_name == $tag' "$RUNNER_TEMP/release-assets.json" >/dev/null
+                  npm run update-downloads-urls -- "$VERSION" "$RUNNER_TEMP/release-assets.json"
 
-      - name: Commit & push
-        run: |
-          git config --global user.name 'GitHub Action'
-          git config --global user.email 'padloc@users.noreply.github.com'
-          git commit -am "GitHub Action: Automatic update for v${{ env.VERSION }} of downloads.json"
-          git push
+            - name: Commit & push
+              run: |
+                  git config --global user.name 'GitHub Action'
+                  git config --global user.email 'padloc@users.noreply.github.com'
+                  if ! git diff --quiet -- _data/downloads.json; then
+                    git commit -m "GitHub Action: Automatic update for v$VERSION of downloads.json" -- _data/downloads.json
+                    git push
+                  fi
+
+            - name: Deploy updated downloads
+              run: gh workflow run deploy.yml --ref main
