@@ -1,116 +1,51 @@
 const fs = require("fs");
 const path = require("path");
 
-const downloadsFilePath = path.join(__dirname, '..', '_data', 'downloads.json');
+const downloadsFilePath = path.join(__dirname, "..", "_data", "downloads.json");
 
-if (process.argv.length < 3) {
-    process.exit(-1);
+const [version, assetListPath] = process.argv.slice(2);
+if (!version || !/^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/.test(version) || !assetListPath) {
+    throw new Error("Usage: update-downloads-urls.js <version> <release-assets.json>");
 }
 
-const version = process.argv[2];
+const { assets } = JSON.parse(fs.readFileSync(assetListPath, "utf8"));
+const filenames = new Set(assets.map(({ name }) => name));
+const existingDownloads = JSON.parse(fs.readFileSync(downloadsFilePath, "utf8"));
+const releaseUrl = `https://github.com/padloc/padloc/releases/download/v${version}`;
+
+function desktopDownload(title, icon, filenamesByPreference, { optional = false } = {}) {
+    const filename = filenamesByPreference
+        .map((suffix) => `padloc_${version}_${suffix}`)
+        .find((name) => filenames.has(name));
+    if (filename) {
+        return { title, type: "desktop", icon, url: `${releaseUrl}/${filename}`, version };
+    }
+    if (!optional) {
+        throw new Error(`The release is missing a download for ${title}`);
+    }
+    return existingDownloads.find((download) => download.title === title);
+}
 
 const downloads = [
-    {
-        title: "Padloc for Mac",
-        type: "desktop",
-        icon: "apple",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_macos_tauri_x64.dmg`,
-        version,
-    },
-    {
-        title: "Padloc for Mac (Electron)",
-        type: "desktop",
-        icon: "apple",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_macos_electron_x64.dmg`,
-        version,
-    },
-    {
-        title: "Padloc for Mac (M1/M2, Electron)",
-        type: "desktop",
-        icon: "apple",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_macos_electron_arm64.dmg`,
-        version,
-    },
-    {
-        title: "Padloc for Windows",
-        type: "desktop",
-        icon: "windows",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_windows_tauri_x64.msi`,
-        version,
-    },
-    {
-        title: "Padloc for Windows (Electron)",
-        type: "desktop",
-        icon: "windows",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_windows_electron_x64.exe`,
-        version,
-    },
-    {
-        title: "Padloc for Linux (amd64, AppImage)",
-        type: "desktop",
-        icon: "linux",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_linux_tauri_amd64.AppImage`,
-        version,
-    },
-    {
-        title: "Padloc for Linux (amd64, Deb Package)",
-        type: "desktop",
-        icon: "linux",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_linux_tauri_amd64.deb`,
-        version,
-    },
-    {
-        title: "Padloc for Linux (x86_64, Electron, AppImage)",
-        type: "desktop",
-        icon: "linux",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_linux_electron_x86_64.AppImage`,
-        version,
-    },
-    {
-        title: "Padloc for Linux (amd64, Electron, Snap)",
-        type: "desktop",
-        icon: "linux",
-        url: `https://snapcraft.io/padloc`,
-        version,
-    },
-    {
-        title: "Padloc for Linux (x86_64, Electron, Flatpack)",
-        type: "desktop",
-        icon: "linux",
-        url: `https://github.com/padloc/padloc/releases/download/v${version}/padloc_${version}_linux_electron_x86_64.flatpak`,
-        version,
-    },
-    {
-        title: "Padloc for iOS",
-        type: "mobile",
-        icon: "apple",
-        url: `https://itunes.apple.com/app/id1478877043`,
-        version,
-    },
-    {
-        title: "Padloc for Android",
-        type: "mobile",
-        icon: "android",
-        url: `https://play.google.com/store/apps/details?id=app.padloc`,
-        version,
-    },
-    {
-        title: "Google Chrome",
-        type: "extension",
-        icon: "chrome",
-        url: `https://chrome.google.com/webstore/detail/padloc/bjpblhcipjjiobljnniifeoaapgdflnc`,
-        version,
-    },
-    {
-        title: "Firefox",
-        type: "extension",
-        icon: "firefox",
-        url: `https://addons.mozilla.org/en-US/firefox/addon/padloc/`,
-        version,
-    }
-];
+    desktopDownload("Padloc for Mac (Apple Silicon)", "apple", ["macos_tauri_aarch64.dmg"], { optional: true }),
+    desktopDownload("Padloc for Mac (Intel)", "apple", ["macos_tauri_x86_64.dmg", "macos_tauri_x64.dmg"]),
+    desktopDownload("Padloc for Windows", "windows", ["windows_tauri_x64.msi"]),
+    desktopDownload("Padloc for Linux (amd64, AppImage)", "linux", ["linux_tauri_amd64.AppImage"]),
+    desktopDownload("Padloc for Linux (amd64, Deb Package)", "linux", ["linux_tauri_amd64.deb"]),
+    desktopDownload("Padloc for Mac (Electron)", "apple", ["macos_electron_x64.dmg"], { optional: true }),
+    desktopDownload("Padloc for Mac (M1/M2, Electron)", "apple", ["macos_electron_arm64.dmg"], { optional: true }),
+    desktopDownload("Padloc for Windows (Electron)", "windows", ["windows_electron_x64.exe"], { optional: true }),
+    desktopDownload("Padloc for Linux (x86_64, Electron, AppImage)", "linux", ["linux_electron_x86_64.AppImage"], {
+        optional: true,
+    }),
+    desktopDownload("Padloc for Linux (x86_64, Electron, Flatpack)", "linux", ["linux_electron_x86_64.flatpak"], {
+        optional: true,
+    }),
+    existingDownloads.find((download) => download.title === "Padloc for Linux (amd64, Electron, Snap)"),
+    ...existingDownloads.filter(({ type }) => type !== "desktop"),
+].filter(Boolean);
 
-fs.writeFileSync(downloadsFilePath, JSON.stringify(downloads, null, 4), 'utf-8');
+fs.writeFileSync(downloadsFilePath, JSON.stringify(downloads, null, 4), "utf-8");
 
 console.log(`${downloadsFilePath} file updated.`);
 
