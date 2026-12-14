@@ -23,8 +23,14 @@ layout: layouts/base.njk
         <ul class="unstyled children">
             {% for item in children %}
             <li>
-                <a href="{{ item.url }}"> <i class="{{ item.icon or 'scroll' }}"></i> {{ item.title }} </a>
-                <div class="subtle">{{ item.description }}</div>
+                <a class="card" href="{{ item.url }}">
+                    <i class="{{ item.icon or 'scroll' }}" aria-hidden="true"></i>
+                    <span>
+                        <strong>{{ item.title }}</strong>
+                        {% if item.description %}<span class="subtle">{{ item.description }}</span>{% endif %}
+                    </span>
+                    <i class="arrow-right" aria-hidden="true"></i>
+                </a>
             </li>
             {% endfor %}
         </ul>

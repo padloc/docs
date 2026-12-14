@@ -3,33 +3,47 @@ layout: layouts/base.njk
 ---
 
 <div class="main-layout">
-
     {% include "components/side-nav.njk" %}
-
     <main id="content">
         {% include "components/breadcrumbs.njk" %}
-
         <article class="downloads">
             <h1>{{ title }}</h1>
-
-            {% for type, label, icon in [["desktop","Desktop","laptop"],["mobile","Mobile","mobile"],["extension","Browser Extensions","browser"]] %}
-            <h2><i class="{{ icon }}"></i> {{ label }}</h2>
-            <ul class="unstyled">
-                {% for download in downloads %}
-                {% if download.type == type %}
-                <li>
-                    <a href="{{ download.url }}">
-                        <i class="fab fa-{{ download.icon }}"></i>
-                        {{ download.title }}
-                        <span class="subtle">v{{ download.version }}</span>
-                    </a>
-                </li>
+            {% for type, label in [["desktop","Desktop"],["mobile","Mobile"],["extension","Browser extensions"]] %}
+            <h2>{{ label }}</h2>
+            <div class="platform-grid">
+                {% for platform in downloadGroups %}
+                {% if platform.type == type %}
+                <section class="platform platform-{{ type }} platform-{{ platform.icon }}">
+                    <div class="card">
+                        <h3>
+                            <i class="brand-{{ platform.icon }}" aria-hidden="true"></i>
+                            {{ platform.name }}{% if platform.arch %} <small>{{ platform.arch }}</small>{% endif %}
+                            {% if platform.version %}<small>v{{ platform.version }}</small>{% endif %}
+                        </h3>
+                        <ul class="unstyled">
+                            {% for build in platform.builds %}
+                            <li>
+                                <a href="{{ build.url }}">
+                                    <span>{{ build.label }}</span>
+                                    {% if not platform.version %}<small>v{{ build.version }}</small>{% endif %}
+                                    <i aria-hidden="true" class="{% if build.external %}arrow-right{% else %}download{% endif %}"></i>
+                                </a>
+                            </li>
+                            {% endfor %}
+                            {% if platform.icon == "android" %}
+                            <li class="upcoming">F-Droid <small>Coming soon</small></li>
+                            {% endif %}
+                        </ul>
+                        {% if platform.icon == "chrome" %}
+                        <p class="install-note">Manual installation support varies by browser and operating system.</p>
+                        {% endif %}
+                    </div>
+                </section>
                 {% endif %}
                 {% endfor %}
-            </ul>
+            </div>
             {% endfor %}
-
-            <aside>For the binaries and more architecture/OS options, check out our <a href="https://github.com/padloc/padloc/releases/latest">full release in GitHub</a>.</aside>
+            <p>For more platforms and architectures, see the <a href="https://github.com/padloc/padloc/releases/latest">full release on GitHub</a>.</p>
         </article>
     </main>
 </div>

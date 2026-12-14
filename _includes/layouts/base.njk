@@ -26,11 +26,10 @@
             } catch {}
             applyTheme(savedTheme);
         </script>
-        <link rel="stylesheet" href="/assets/css/fonts.css" />
-        <link rel="stylesheet" href="/assets/css/padloc-icons.css" />
-        <link rel="stylesheet" href="/assets/css/brands.css" />
-        <link rel="stylesheet" href="/assets/css/docs.css" />
-        <script src="/assets/docs.js" defer></script>
+        <link rel="stylesheet" href="/assets/css/fonts.css?v={{ assetVersions.fonts }}" />
+        <link rel="stylesheet" href="/assets/css/padloc-icons.css?v={{ assetVersions.icons }}" />
+        <link rel="stylesheet" href="/assets/css/docs.css?v={{ assetVersions.styles }}" />
+        <script src="/assets/docs.js?v={{ assetVersions.script }}" defer></script>
     </head>
     <body id="paper">
         <a class="skip" href="#content">Skip to content</a>
