@@ -1,38 +1,17 @@
-{% macro renderSection(section) -%}<!-- -->
-
-{% set children = collections.all | eleventyNavigation(section.key) %}<!-- -->
-
-<li class="section fill">
-    <a href="{{ section.url }}" class="unstyled">
-        <h2><i class="{{ section.icon }}"></i> {{ section.title }}</h2>
-    </a>
-    <div class="description">
-        {{ section.description }}
-    </div>
-    {% if children.length %}
-    <ul class="unstyled section-items spacing grid">
-        {% for item in children %}
-        <li class="half-margined">
-            <a href="{{ item.url }}">
-                <i class="{{ item.icon }}"></i>
-                {{ item.title }}
-            </a>
-            {#
-            <div class="horizontally-margined top-margined horizontally-padded small description">
-                {{ item.description }}
-            </div>
-            #}
-        </li>
-        {% endfor %}
-    </ul>
-    {% endif %}
-</li>
-{%- endmacro %} {% set sections = collections.all | eleventyNavigation(eleventyNavigation.key) %}<!-- -->
-
-<ul class="unstyled sections animation-reveal-children animation-fast">
-    {% for section in sections %}
-    {{
-        renderSection(section)
-    }}
+<ul class="sections">
+    {% for section in collections.all | eleventyNavigation(eleventyNavigation.key) %}
+    <li class="section">
+        <div class="card">
+            <h2><a href="{{ section.url }}"><i class="{{ section.icon }}"></i>{{ section.title }}<i class="arrow-right"></i></a></h2>
+            <p>{{ section.description }}</p>
+            {% if section.children.length %}
+            <ul>
+                {% for item in section.children %}
+                <li><a href="{{ item.url }}"><i class="{{ item.icon or 'scroll' }}"></i><span>{{ item.title }}</span></a></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </li>
     {% endfor %}
 </ul>

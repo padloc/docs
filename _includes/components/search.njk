@@ -1,7 +1,6 @@
-<form action="https://google.com/search" method="get" class="search-wrapper horizontal center-aligning layout">
+<form role="search" action="https://google.com/search" method="get">
     <input type="hidden" name="q" value="site:{{ metadata.url }}" />
-    {# <input type="hidden" name="q" value="inurl:{{ page.url }}" /> #}
-    <i class="search horizontally-margined"></i>
-    <input class="unstyled stretch" type="search" name="q" autocomplete="off" required placeholder="Search..." />
-    <button type="submit" title="Submit"><i class="arrow-right"></i></button>
+    <i class="search" aria-hidden="true"></i>
+    <input type="search" name="q" required aria-label="Search documentation" placeholder="Search docs" />
+    <button type="submit" aria-label="Search"><i class="arrow-right"></i></button>
 </form>

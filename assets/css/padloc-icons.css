@@ -1,0 +1,257 @@
+/* Match legacy names in article markup to Padloc's 24px SVGs. */
+i:not(.fab) {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+    vertical-align: -0.2em;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+i.fab {
+    font-style: normal;
+}
+i.add,
+i.plus {
+    --icon: url("../icons/add.svg");
+}
+i.admin {
+    --icon: url("../icons/admin.svg");
+}
+i.arrow-left {
+    --icon: url("../icons/arrow-left.svg");
+}
+i.arrow-right {
+    --icon: url("../icons/arrow-right.svg");
+}
+i.attachment,
+i.paperclip {
+    --icon: url("../icons/attachment.svg");
+}
+i.audit-pass,
+i.shield-check {
+    --icon: url("../icons/audit-pass.svg");
+}
+i.celebrate,
+i.face-party {
+    --icon: url("../icons/celebrate.svg");
+}
+i.check {
+    --icon: url("../icons/check.svg");
+}
+i.checkbox-checked,
+i.square-check {
+    --icon: url("../icons/checkbox-checked.svg");
+}
+i.chevron-right {
+    --icon: url("../icons/chevron-right.svg");
+}
+i.close,
+i.times {
+    --icon: url("../icons/close.svg");
+}
+i.code {
+    --icon: url("../icons/code.svg");
+}
+i.clone,
+i.copy {
+    --icon: url("../icons/copy.svg");
+}
+i.dashboard,
+i.server {
+    --icon: url("../icons/dashboard.svg");
+}
+i.delete,
+i.trash {
+    --icon: url("../icons/delete.svg");
+}
+i.cloud-slash,
+i.desktop,
+i.laptop {
+    --icon: url("../icons/desktop.svg");
+}
+i.display,
+i.laptop-mobile,
+i.tv-retro {
+    --icon: url("../icons/display.svg");
+}
+i.download {
+    --icon: url("../icons/download.svg");
+}
+i.caret-down,
+i.dropdown {
+    --icon: url("../icons/dropdown.svg");
+}
+i.caret-up,
+i.dropup {
+    --icon: url("../icons/dropup.svg");
+}
+i.edit,
+i.pencil-alt {
+    --icon: url("../icons/edit.svg");
+}
+i.error,
+i.exclamation-circle {
+    --icon: url("../icons/error.svg");
+}
+i.expired,
+i.hourglass-clock {
+    --icon: url("../icons/expired.svg");
+}
+i.export,
+i.file-export {
+    --icon: url("../icons/export.svg");
+}
+i.browser,
+i.extension {
+    --icon: url("../icons/extension.svg");
+}
+i.favorite,
+i.star {
+    --icon: url("../icons/favorite.svg");
+}
+i.books,
+i.file-text,
+i.scroll {
+    --icon: url("../icons/file-text.svg");
+}
+i.fingerprint {
+    --icon: url("../icons/fingerprint.svg");
+}
+i.ban,
+i.forbidden {
+    --icon: url("../icons/forbidden.svg");
+}
+i.dice,
+i.generate {
+    --icon: url("../icons/generate.svg");
+}
+i.group,
+i.users-rectangle {
+    --icon: url("../icons/group.svg");
+}
+i.history,
+i.rectangle-history {
+    --icon: url("../icons/history.svg");
+}
+i.file-import,
+i.import {
+    --icon: url("../icons/import.svg");
+}
+i.info-circle,
+i.info-round {
+    --icon: url("../icons/info-round.svg");
+}
+i.invite,
+i.user-plus {
+    --icon: url("../icons/invite.svg");
+}
+i.list-check,
+i.signs-post {
+    --icon: url("../icons/list-check.svg");
+}
+i.lock {
+    --icon: url("../icons/lock.svg");
+}
+i.envelope,
+i.mail {
+    --icon: url("../icons/mail.svg");
+}
+i.members,
+i.people-group {
+    --icon: url("../icons/members.svg");
+}
+i.mobile {
+    --icon: url("../icons/mobile.svg");
+}
+i.ellipsis-h,
+i.more {
+    --icon: url("../icons/more.svg");
+}
+i.book,
+i.note {
+    --icon: url("../icons/note.svg");
+}
+i.org,
+i.users {
+    --icon: url("../icons/org.svg");
+}
+i.owner,
+i.user-crown {
+    --icon: url("../icons/owner.svg");
+}
+i.comments-question,
+i.question {
+    --icon: url("../icons/question.svg");
+}
+i.refresh {
+    --icon: url("../icons/refresh.svg");
+}
+i.circle-minus,
+i.remove {
+    --icon: url("../icons/remove.svg");
+}
+i.search {
+    --icon: url("../icons/search.svg");
+}
+i.Settings,
+i.cog,
+i.gear,
+i.settings {
+    --icon: url("../icons/settings.svg");
+}
+i.share {
+    --icon: url("../icons/share.svg");
+}
+i.lightbulb-on,
+i.suggestion {
+    --icon: url("../icons/suggestion.svg");
+}
+i.tags {
+    --icon: url("../icons/tags.svg");
+}
+i.eclipse,
+i.theme-auto {
+    --icon: url("../icons/theme-auto.svg");
+}
+i.clock,
+i.time {
+    --icon: url("../icons/time.svg");
+}
+i.toggle-on {
+    --icon: url("../icons/toggle-on.svg");
+}
+i.person-digging,
+i.screwdriver-wrench,
+i.tools {
+    --icon: url("../icons/tools.svg");
+}
+i.circle-up,
+i.update {
+    --icon: url("../icons/update.svg");
+}
+i.baby,
+i.user {
+    --icon: url("../icons/user.svg");
+}
+i.user-check {
+    --icon: url("../icons/user-check.svg");
+}
+i.user-times {
+    --icon: url("../icons/user-times.svg");
+}
+i.cubes,
+i.vaults {
+    --icon: url("../icons/vaults.svg");
+}
+i.exclamation-triangle,
+i.triangle-exclamation,
+i.warning,
+i.warning-triangle {
+    --icon: url("../icons/warning.svg");
+}
+i.globe-americas,
+i.web {
+    --icon: url("../icons/web.svg");
+}

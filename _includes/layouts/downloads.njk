@@ -3,66 +3,33 @@ layout: layouts/base.njk
 ---
 
 <div class="main-layout">
-    {% include "components/header.njk" %}<!-- -->
 
-    {% include "components/side-nav.njk" %}<!-- -->
+    {% include "components/side-nav.njk" %}
 
-    <main class="animation-reveal-children">
+    <main id="content">
         {% include "components/breadcrumbs.njk" %}
 
-        <article>
-            <h1>
-                <i class="{{ icon }}"> </i>
-                {{ title }}
-            </h1>
+        <article class="downloads">
+            <h1>{{ title }}</h1>
 
-            <h2><i class="laptop"></i> Desktop</h2>
-
+            {% for type, label, icon in [["desktop","Desktop","laptop"],["mobile","Mobile","mobile"],["extension","Browser Extensions","browser"]] %}
+            <h2><i class="{{ icon }}"></i> {{ label }}</h2>
             <ul class="unstyled">
-                {% for download in downloads %} {% if download.type == "desktop" %}
-                <li class="margined">
+                {% for download in downloads %}
+                {% if download.type == type %}
+                <li>
                     <a href="{{ download.url }}">
                         <i class="fab fa-{{ download.icon }}"></i>
                         {{ download.title }}
-                        <span class="small subtle">v{{ download.version }}</span>
+                        <span class="subtle">v{{ download.version }}</span>
                     </a>
                 </li>
-                {% endif %} {% endfor %}
+                {% endif %}
+                {% endfor %}
             </ul>
+            {% endfor %}
 
-            <h2><i class="mobile"></i> Mobile</h2>
-
-            {% for download in downloads %} {% if download.type == "mobile" %}
-            <ul class="unstyled">
-                <li class="margined">
-                    <a href="{{ download.url }}">
-                        <i class="fab fa-{{ download.icon }}"></i>
-                        {{ download.title }}
-                        <span class="small subtle">v{{ download.version }}</span>
-                    </a>
-                </li>
-            </ul>
-            {% endif %} {% endfor %}
-
-            <h2><i class="browser"></i> Browser Extensions</h2>
-
-            {% for download in downloads %} {% if download.type == "extension" %}
-            <ul class="unstyled">
-                <li class="margined">
-                    <a href="{{ download.url }}">
-                        <i class="fab fa-{{ download.icon }}"></i>
-                        {{ download.title }}
-                        <span class="small subtle">v{{ download.version }}</span>
-                    </a>
-                </li>
-            </ul>
-            {% endif %} {% endfor %}
-
-            <div class="spacer"></div>
-
-            <aside class="top-margined">For the binaries and more architecture/OS options, check out our <a href="https://github.com/padloc/padloc/releases/latest">full release in GitHub</a>.</aside>
+            <aside>For the binaries and more architecture/OS options, check out our <a href="https://github.com/padloc/padloc/releases/latest">full release in GitHub</a>.</aside>
         </article>
     </main>
-
-    {% include "components/footer.njk" %}
 </div>

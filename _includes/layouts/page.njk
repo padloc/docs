@@ -3,68 +3,58 @@ layout: layouts/base.njk
 ---
 
 <div class="main-layout">
-    {% include "components/header.njk" %}<!-- -->
 
-    {% include "components/side-nav.njk" %}<!-- -->
+    {% include "components/side-nav.njk" %}
 
-    <main class="animation-reveal-children">
+    <main id="content">
         {% include "components/breadcrumbs.njk" %}
 
         <article>
-            <h1>
-                <i class="{{ icon }}"> </i>
-                {{ title }}
-            </h1>
+            <h1>{{ title }}</h1>
             {{ content | safe }}
         </article>
 
-        <div class="spacer"></div>
+        {% set prev = collections.all | eleventyNavigation(eleventyNavigation.parent) | prevInSection %}
+        {% set next = collections.all | eleventyNavigation(eleventyNavigation.parent) | nextInSection %}
 
-        {% set prev = collections.all | eleventyNavigation(eleventyNavigation.parent) | prevInSection %}<!-- -->
-        {% set next = collections.all | eleventyNavigation(eleventyNavigation.parent) | nextInSection %}<!-- -->
-
-        {% set children = collections.all | eleventyNavigation(eleventyNavigation.key) %}<!-- -->
+        {% set children = collections.all | eleventyNavigation(eleventyNavigation.key) %}
 
         {% if children.length %}
-        <ul class="unstyled spacing vertical layout">
+        <ul class="unstyled children">
             {% for item in children %}
-            <li class="margined">
+            <li>
                 <a href="{{ item.url }}"> <i class="{{ item.icon or 'scroll' }}"></i> {{ item.title }} </a>
-                <div class="subtle small top-margined">{{ item.description }}</div>
+                <div class="subtle">{{ item.description }}</div>
             </li>
             {% endfor %}
         </ul>
-        {% endif %}<!-- -->
+        {% endif %}
 
         {% if not hidePrevNext %}
-        <div class="spacer"></div>
-
-        <div class="double-margined prev-next double-spacing grid">
+        <div class="prev-next">
             <div>
                 {% if prev %}
-                <a href="{{ prev.url }}" class="unstyled fill">
-                    <div class="small subtle horizontally-padded text-left-aligning bottom-margined">
+                <a href="{{ prev.url }}">
+                    <div class="subtle">
                         <i class="arrow-left"></i> Previous Article
                     </div>
                     <h2><i class="{{ prev.icon }}"></i> {{ prev.title }}</h2>
-                    <div class="small description top-margined">{{ prev.description }}</div>
+                    <div class="description">{{ prev.description }}</div>
                 </a>
                 {% endif %}
             </div>
             <div>
                 {% if next %}
-                <a href="{{ next.url }}" class="unstyled fill">
-                    <div class="small subtle horizontally-padded text-right-aligning bottom-margined">
+                <a href="{{ next.url }}">
+                    <div class="subtle">
                         Next Article <i class="arrow-right"></i>
                     </div>
                     <h2><i class="{{ next.icon }}"></i> {{ next.title }}</h2>
-                    <div class="small description top-margined">{{ next.description }}</div>
+                    <div class="description">{{ next.description }}</div>
                 </a>
                 {% endif %}
             </div>
         </div>
         {% endif %}
     </main>
-
-    {% include "components/footer.njk" %}
 </div>

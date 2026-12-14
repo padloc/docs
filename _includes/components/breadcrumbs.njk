@@ -1,10 +1,10 @@
 {% set breadcrumbs = collections.all | eleventyNavigationBreadcrumb(eleventyNavigation.key) %}
 
-<nav class="small">
-    <ul class="unstyled horizontal spacing center-aligning layout">
+<nav class="crumbs" aria-label="Breadcrumb">
+    <ul class="unstyled">
         {% for crumb in breadcrumbs %}
         <li>
-            <a href="{{ crumb.url }}"><i class="{{ crumb.icon }}"></i> {{ crumb.title }}</a> /
+            <a href="{{ crumb.url }}"><i class="{{ crumb.icon }}"></i> {{ crumb.title }}</a>{% if not loop.last %} /{% endif %}
         </li>
         {% endfor %}
     </ul>

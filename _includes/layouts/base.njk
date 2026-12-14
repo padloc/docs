@@ -11,21 +11,31 @@
         <link rel="alternate" type="application/atom+xml" href="https://padloc.app/atom.xml" />
         <link rel="alternate" type="application/feed+json" href="https://padloc.app/feed.json" />
 
-        <link rel="stylesheet" href="/assets/css/config.css" />
-        <link rel="stylesheet" href="/assets/css/base.css" />
-        <link rel="stylesheet" href="/assets/css/layout.css" />
+        <script>
+            // Resolve the saved preference before the first paint.
+            const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+            function applyTheme(preference) {
+                const root = document.documentElement;
+                const mode = ["light", "dark"].includes(preference) ? preference : "system";
+                root.dataset.preference = mode;
+                root.dataset.theme = mode === "system" ? (systemTheme.matches ? "dark" : "light") : mode;
+            }
+            let savedTheme;
+            try {
+                savedTheme = localStorage.getItem("theme");
+            } catch {}
+            applyTheme(savedTheme);
+        </script>
         <link rel="stylesheet" href="/assets/css/fonts.css" />
-        <link rel="stylesheet" href="/assets/css/icons.css" />
+        <link rel="stylesheet" href="/assets/css/padloc-icons.css" />
         <link rel="stylesheet" href="/assets/css/brands.css" />
-        <link rel="stylesheet" href="/assets/css/animation.css" />
-        <link rel="stylesheet" href="/assets/css/misc.css" />
-        <link rel="stylesheet" href="/assets/css/side-nav.css" />
-        <link rel="stylesheet" href="/assets/css/header.css" />
-        <link rel="stylesheet" href="/assets/css/home.css" />
-        <link rel="stylesheet" href="/assets/css/page.css" />
-        <link rel="stylesheet" href="/assets/css/sections.css" />
+        <link rel="stylesheet" href="/assets/css/docs.css" />
+        <script src="/assets/docs.js" defer></script>
     </head>
-    <body>
+    <body id="paper">
+        <a class="skip" href="#content">Skip to content</a>
+        {% include "components/header.njk" %}
         {{ content | safe }}
+        {% include "components/footer.njk" %}
     </body>
 </html>

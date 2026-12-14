@@ -200,7 +200,7 @@ them from the list in the <span
 class="button"><i class="people-group"></i> Members</span> page, then click the
 <span class="button"><i
 class="ellipsis-h"></i></span> button in the top right and select
-<span class="button"><i class="ban"></i> Make Admin</span>.
+<span class="button"><i class="admin"></i> Make Admin</span>.
 
 To **remove someones admin privileges**, simply select
 <span class="button"><i class="user-times"></i> Remove Member</span> from the

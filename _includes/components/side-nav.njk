@@ -3,7 +3,7 @@
 
 {% macro renderTOCItem(item, depth=0) -%}<!-- -->
 <li>
-    <a href="#{{ item.id }}" class="unstyled padded rounded block hover-bg" data-level="{{ item.level }}">
+    <a href="#{{ item.id }}" data-level="{{ item.level }}">
         <span> {{ item.title | safe }}</span>
     </a>
 
@@ -24,11 +24,7 @@
 {% set isCurrent = entry.url == page.url %}<!-- -->
 
 <li>
-    <a
-        aria-current="{% if isCurrent %}page{% endif %}"
-        href="{{ entry.url | url }}"
-        class="unstyled padded rounded block hover-bg"
-    >
+    <a href="{{ entry.url | url }}"{% if isCurrent %} aria-current="page"{% endif %}>
         <i class="{{ entry.icon or 'scroll' }}"></i>
         <span>
             {{ entry.title }}
@@ -61,75 +57,14 @@
 </li>
 {%- endmacro %}
 
-<nav class="padded side-nav">
-    <ul class="unstyled">
-        {%- for entry in navPages %}{{
-            renderNavListItem(entry)
-        }}
-        {%- endfor -%}
-    </ul>
-</nav>
-
-<script>
-    window.addEventListener("load", () => {
-        const tocItems = [...document.querySelectorAll(".table-of-contents:not([hidden]) li a[href*='#']")];
-        const headings = document.querySelectorAll("h2[id], h3[id]");
-        // const container = document.querySelector(".section-menu");
-        // const allItems = [...document.querySelectorAll(".section-menu li")];
-        // const input = document.querySelector(".section-menu input");
-        // input.focus();
-        document.documentElement.style.scrollBehavior = "smooth";
-
-        let timeout;
-        function scrollTo(el) {
-            clearTimeout(timeout);
-            timeout = setTimeout(() => {
-                try {
-                    el.scrollIntoViewIfNeeded();
-                } catch (e) {
-                    el.scrollIntoView();
-                }
-            }, 500);
-        }
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    const items = tocItems.filter((item) => item.getAttribute("href").endsWith(`#${entry.target.id}`));
-                    items.forEach((item) => (item.dataset.headerVisible = entry.isIntersecting));
-                }
-
-                const firstVisibleH2Index = tocItems.findIndex(
-                    (item) => item.dataset.level === "2" && item.dataset.headerVisible === "true"
-                );
-                const firstVisibleH3Index = tocItems.findIndex(
-                    (item) => item.dataset.level === "3" && item.dataset.headerVisible === "true"
-                );
-
-                const firstVisibleIndex = firstVisibleH3Index !== -1 ? firstVisibleH3Index : firstVisibleH2Index;
-
-                if (firstVisibleIndex === -1) {
-                    return;
-                }
-
-                const previousItem = tocItems[firstVisibleIndex - 1];
-                const firstVisibleItem = tocItems[firstVisibleIndex];
-
-                const currentItem =
-                    previousItem?.dataset.level === firstVisibleItem?.dataset.level ? previousItem : firstVisibleItem;
-
-                if (currentItem) {
-                    tocItems.forEach((item) => item.removeAttribute("aria-current"));
-                    currentItem.setAttribute("aria-current", "true");
-                    tocItems
-                        .filter((item) => !!item.parentElement?.querySelector("[aria-current]"))
-                        .forEach((item) => item.setAttribute("aria-current", "true"));
-                    scrollTo(currentItem);
-                }
-            },
-            { root: document, rootMargin: "-100px 0px 200px 0px", threshold: 1 }
-        );
-
-        headings.forEach((heading) => observer.observe(heading));
-    });
-</script>
+<aside class="sidebar">
+    {% include "components/search.njk" %}
+    <nav id="contents" class="side-nav" aria-label="Documentation">
+        <ul class="unstyled">
+            {%- for entry in navPages %}{{
+                renderNavListItem(entry)
+            }}
+            {%- endfor -%}
+        </ul>
+    </nav>
+</aside>
