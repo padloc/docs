@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
         <meta name="description" content="{{ description or metadata.description }}" />
-        <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png" />
+        <link rel="icon" type="image/png" href="/assets/img/favicon.png?v={{ assetVersions.favicon }}" />
 
         <link rel="alternate" type="application/rss+xml" href="https://padloc.app/rss.xml" />
         <link rel="alternate" type="application/atom+xml" href="https://padloc.app/atom.xml" />
@@ -14,17 +14,23 @@
         <script>
             // Resolve the saved preference before the first paint.
             const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+            const favicon = document.querySelector('link[rel="icon"]');
+            const lightIcon = favicon.getAttribute("href");
+
             function applyTheme(preference) {
                 const root = document.documentElement;
                 const mode = ["light", "dark"].includes(preference) ? preference : "system";
                 root.dataset.preference = mode;
                 root.dataset.theme = mode === "system" ? (systemTheme.matches ? "dark" : "light") : mode;
+                const icon = systemTheme.matches ? "/assets/img/favicon-dark.png?v={{ assetVersions.faviconDark }}" : lightIcon;
+                if (favicon.getAttribute("href") !== icon) favicon.href = icon;
             }
             let savedTheme;
             try {
                 savedTheme = localStorage.getItem("theme");
             } catch {}
             applyTheme(savedTheme);
+            systemTheme.addEventListener("change", () => applyTheme(document.documentElement.dataset.preference));
         </script>
         <link rel="stylesheet" href="/assets/css/fonts.css?v={{ assetVersions.fonts }}" />
         <link rel="stylesheet" href="/assets/css/padloc-icons.css?v={{ assetVersions.icons }}" />

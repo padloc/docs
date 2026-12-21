@@ -38,10 +38,10 @@ edits.
 
 ### Adding Fields
 
-Choose **Add Field** below the existing fields and select the type. Give the
-field a label that distinguishes it from similar fields, such as “Backup email”.
-Choose the type to match how you'll use the value. A password field masks its
-contents and a website field can open a URL.
+In edit mode, choose **Add Field** below the existing fields and select the
+type. Give the field a label that distinguishes it from similar fields, such as
+“Backup email”. Choose the type to match how you'll use the value. A password
+field masks its contents and a website field can open a URL.
 
 {{ screenshot("fields", "Field type menu in the item editor") }}
 
@@ -126,9 +126,10 @@ can't revoke copies people already made.
 
 ## Tags
 
-Choose **Add Tag**, type a name and press Enter or select a suggestion. Save
-your changes. A tag can connect items across vaults without changing who has
-access. [Filter by tag](../search/#filtering-by-tags) or
+Choose **Add Tag** or the **+** beside existing tags. Type a name and press
+Enter or select a suggestion. Save your changes. A tag can connect items across
+vaults without changing who has access.
+[Filter by tag](../search/#filtering-by-tags) or
 [manage colors and visibility](../settings/#tags).
 
 ## Favorites
@@ -153,8 +154,9 @@ Padloc retains up to ten previous versions per item.
 
 ## Attachments
 
-Open **Attachments** in an item, choose a file or drag it into the attachment
-area. Check the name, file type and size, then select **Upload**. Files can be
+Under **Attachments**, choose **Upload Attachment** or drag a file onto the
+item. If the item already has files, open **Edit** to see the upload button
+again. Check the name, file type and size, then select **Upload**. Files can be
 up to 5 MB each. Availability depends on your plan.
 
 {{ screenshot("upload", "Upload Attachment with the file name, type and size") }}

@@ -52,9 +52,6 @@ function syncThemePicker() {
     }
 }
 syncThemePicker();
-systemTheme.addEventListener("change", () => {
-    if (document.documentElement.dataset.preference === "system") applyTheme("system");
-});
 for (const option of themes) {
     option.addEventListener("click", () => {
         applyTheme(option.value);
