@@ -5,27 +5,26 @@ icon: lock
 description: How to lock and unlock the Padloc app, and caveats.
 ---
 
-Locking allows you to make sure your master password is required in order to be
-able to get access to your vaults and vault items again.
+{% from "components/screenshot.njk" import screenshot %}
 
-While you can lock and unlock Padloc manually, the apps also have an auto lock
-feature, enabled by default, which ensures that if you leave your device
-inactive for a few minutes, it will automatically lock.
+Lock Padloc when you step away from your device. To have Padloc lock itself
+after a period of inactivity, open **Settings → Security**, enable **Lock
+Automatically** and adjust **After**.
 
-<figure>
-    <img src="../settings/settings_2_desktop.png">
-    <figcaption>
-        In the security settings you can change your auto lock preferences.
-    </figcaption>
-</figure>
+{{ screenshot("security", "Security settings with automatic locking enabled and the delay set to five minutes") }}
 
 ## Locking Manually
 
-Select **Lock** at the bottom of the main menu to lock the app immediately.
-Enter your master password on the unlock screen to open it again, or use
-[biometric unlock](../settings/#biometric-unlock) if you have set it up on a
-supported device. Locking keeps the account signed in; **Log Out** removes its
-locally stored data and requires a new login.
+Choose the lock at the bottom of the main menu. On a phone, open the menu at the
+bottom left first. Check the email under **Logged In As**, then enter your
+master password and select **Unlock**. You can also use
+[biometric unlock](../settings/#biometric-unlock) on a device where you enabled
+it.
+
+{{ screenshot("unlock", "Unlock screen with the signed-in email and master password field", 375, 667) }}
+
+Locking keeps you signed in. [Log Out](../settings/#log-out) removes the local
+account data and requires a new login.
 
 ## If You Forget Your Master Password
 

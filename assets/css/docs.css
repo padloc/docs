@@ -1136,3 +1136,12 @@ footer:after {
         transition: none !important;
     }
 }
+
+.screenshot img {
+    vertical-align: middle;
+    cursor: zoom-in;
+}
+:root[data-theme="dark"] .screenshot .light,
+:root:not([data-theme="dark"]) .screenshot .dark {
+    display: none;
+}

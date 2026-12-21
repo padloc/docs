@@ -1,0 +1,7 @@
+{% macro screenshot(name, description, width=1040, height=700) -%}
+<figure class="screenshot">
+{% for theme in ["light", "dark"] -%}
+<a class="{{ theme }}" href="/assets/screenshots/{{ name }}-{{ theme }}.webp"><img loading="lazy" decoding="async" width="{{ width }}" height="{{ height }}" src="/assets/screenshots/{{ name }}-{{ theme }}.webp" alt="{{ description | escape }}"></a>
+{% endfor -%}
+</figure>
+{%- endmacro %}

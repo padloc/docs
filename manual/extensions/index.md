@@ -5,112 +5,54 @@ icon: browser
 description: Everything you need to know about the Padloc browser extensions.
 ---
 
-The Padloc browser extension is a convenient and secure way to access your data
-right were you most often need it - in your web browser.
+{% from "components/screenshot.njk" import screenshot %}
+
+Use the Padloc extension to look up credentials for the current site without
+leaving your browser.
 
 ## Getting Started
 
-> The Padloc extension is currently only available for **Firefox** and
-> **Chrome**. Support for Safari, Edge and other browsers coming soon!
+Choose your browser on the [downloads page](/downloads/). Install the extension
+and pin it to the toolbar for quick access. Open Padloc, enter your email and
+follow the sign-in prompts. If you're new,
+[create an account](../create_account/) first.
 
-To get started using the Padloc extension in your browser, simply download and
-install it from the extension store of your browser. You can find direct links
-for all browsers on our [downloads page](/downloads#browser-extensions).
-
-Once you've installed the extension, it'll appear as a greyed out icon in the
-top-right corner of your browser window (next to the url bar). Click it to bring
-up the extension popup, then log in with your username and password. Don't have
-an account yet? No problem! You can create one right from the extension. Simply
-enter your email address and follow the instructions on the screen. For a
-detailed walkthrough on how to create a Padloc account, check out the
-[Creating An Account](../create_account) section of the manual.
-
-<figure>
-   <img src="extensions_1.png">
-   <figcaption>The extension shows up as an icon next to the url bar.</figcaption>
-</figure>
+If the extension supports biometric unlock, enable it under **Settings →
+Security** in the extension. Setup may open a separate browser tab. Return to
+the toolbar popup after setup.
 
 ## Browsing, Editing & More
 
-Once you've logged in, you'll be able to browse your data, create and edit vault
-items and basically do everything you can also do in the native app or web
-interface! The extension is basically a full-featured password manager app right
-in your browser! To learn more about all the things you can do in Padloc check
-out our comprehensive [User Manual](/manual/)!
+Use the menu in the compact view to switch vaults or search for an item. Select
+**+** to add a login. Open a login and use **… → Edit** to change its details.
+Use the back arrow to return to the list.
+
+{{ screenshot("popup", "A login in the narrow item view with the actions menu at the top right", 360, 600) }}
 
 ## Website Matching
 
-While you're browsing the Internet, Padloc will automatically match the site you
-are on with the appropriate items in your vaults. To make sure Padloc can find
-the right items for any given site, make sure to always fill out the
-**<i class="globe-americas"></i> URL** field in your vault items.
+Save the site's address in a URL field, such as **Website**. When you visit the
+site, open the extension to see matching items. If an item is missing, find it
+under **All Vaults** and check its saved URL. Check the address in your browser
+before filling any credentials.
 
-Whenever you're on a site that matches the url of one of your vault items, you
-will see a little badge next to the Padloc icon. Clicking on the icon will bring
-your directly to a list of all matching items.
-
-<figure>
-   <img src="extensions_2.png">
-   <figcaption>Padloc will automatically find any matching vault items for the site you're on.</figcaption>
-</figure>
+{{ screenshot("matches", "Website-filtered list showing the saved login for figma.com", 360, 600) }}
 
 ## Filling Form Elements
 
-The best thing about having access to your data right inside your browser is
-that this makes filling out some forms incredibly convenient! There are three
-ways to fill form fields with data from your Padloc vaults:
-
 ### Drag & Drop
 
-Probably the most intuitive way to copy data from your vaults into form fields
-is through Padloc's **Drag & Drop** feature! It's just as easy as it sounds:
-
-1. Open the extension popup (unlocking the app if you have to) and find the item
-   you're looking for.
-2. **Click and hold** the field you'd like to copy (this works from both the
-   list view and the detail view).
-3. **Drag** the field over the form element you'd like to insert the value into
-   (if the form field is covered by the popup, simply move the mouse outside of
-   the popup to collapse it).
-4. **Drop** the field into the form element by releasing the mouse.
-
-<figure>
-   <img src="extensions_3.png">
-   <figcaption>Drag & Drop is a fun and convenient way to fill forms!</figcaption>
-</figure>
+Open the extension and drag a field from the list or item details onto the
+corresponding input on the page. If the list is compact, open the item first.
 
 ### Context Menu
 
-Another way to fill out form elements is via the right-click context menu of
-your browser. Here is how it works:
-
-> **<i class="info-circle"></i> Note**: This only works for items that were
-> [matched](#website-matching) with the current site.
-
-1. Right-click on the form element you'd like to fill.
-2. Look for the matched vault item in the context menu, then hover over it with
-   your mouse to reveal all the available fields (if the item is greyed out, you
-   may have to unlock the extension first).
-3. Click the appropriate field to insert the value.
-
-<figure>
-   <img src="extensions_4.png">
-   <figcaption>You can also fill form inputs by right-clicking on them and selecting the desired item and field from the context menu.</figcaption>
-</figure>
+For a matching item, right-click the input on the page. Where supported, choose
+the matching Padloc item in the browser's context menu and select the field to
+fill.
 
 ### Copy & Paste
 
-Last but not least: If the options mentioned above don't work for you for some
-reason there is always the good old **Copy & Paste** feature!
-
-1. Open the extension popup (unlocking the app if you have to) and find the item
-   you're looking for.
-2. Click on the desired field to copy its value to the clipboard (in the detail
-   view, click the <span class="button"><i class="copy"></i> Copy</span>
-   button).
-3. Right click on the target form field and click **paste**.
-
-<figure>
-   <img src="extensions_5.png">
-   <figcaption>Simple copy & paste is always a reliable way to fill form elements.</figcaption>
-</figure>
+Select the value in the item list or choose **Copy** in the field's actions.
+Return to the website and paste into the correct input. For one-time codes,
+check the countdown before copying.

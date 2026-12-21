@@ -5,19 +5,20 @@ description:
     What to expect when your device shows as not supporting biometric unlock.
 ---
 
-Padloc 4 supports biometric unlock on multiple devices, using multiple providers
-(Face ID, Touch ID, hardware devices, FIDO/FIDO2, fingerprint readers, etc.),
-but sometimes, your device will show up as not being supported.
+Open **Settings → Security → Biometric Unlock** on the device you want to use.
+If you see **Enable Biometric Unlock**, select it and complete the device
+prompt. Repeat on each device where you want to use it.
 
-That is more likely to happen on the desktop apps, where support for WebAuthn in
-WebViews for Windows and Linux is more limited (as there are also a lot more
-possibilities than in macOS, for example).
+If Padloc says biometric unlock isn't supported, check that you have a
+fingerprint or face enrolled in your device settings. Availability depends on
+your device, operating system and the app or browser you're using. A working
+fingerprint reader alone doesn't guarantee that the app can use it.
 
-If you're interested in understanding more about it or even potentially put
-pressure on having your specific hardware/device/provider be supported, there's
-[an open issue for Electron](https://github.com/electron/electron/issues/24573)
-and [one for Tauri/WebKitGTK](https://bugs.webkit.org/show_bug.cgi?id=205350).
+You can still
+[unlock with your master password](/manual/locking-and-unlocking/).
+[Multi-factor authentication](/manual/settings/#multi-factor-authentication)
+protects new logins and is configured separately.
 
-If you have any other relevant links, information, or if you have any questions,
-please don't hesitate to contact us at
-[support@padloc.app](mailto:support@padloc.app)!
+If you expected biometric unlock to work, contact
+[support@padloc.app](mailto:support@padloc.app) with the device, operating
+system and Padloc version you're using.

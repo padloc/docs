@@ -5,91 +5,48 @@ icon: search
 description: Tips & Tricks on how to quickly find what you're looking for.
 ---
 
-Searching and filtering is easily one of the most overlooked aspects of a
-password manager. Over time a lot of data will be accumulating in your vaults
-and being able to quickly and easily find the data you need at any given moment
-is essential for a productive workflow and will save you a lot of time in the
-long run. Luckily this is one of the areas where Padloc really shines! Here are
-a couple of ways to quickly find what you need.
+{% from "components/screenshot.njk" import screenshot %}
+
+Open **All Vaults** to see everything you can access. On a phone, open the menu
+at the bottom left to narrow the list. On larger screens, use the menu on the
+left.
 
 ## Filtering By Vaults
 
-By default, Padloc displays all of your items in one list. If you want to see
-only the items in a specific vault, simply select it from the main menu.
-
-> **<i class="info-circle"></i> Tip:** On smaller screen sizes the main menu
-> might not be visible by default. In that case you can bring up the main menu
-> by clicking the header in the list view!
-
-To learn more about how to create and manage shared vaults, check out the
-[Organizations & Shared Vaults](../orgs) section of the manual!
-
-<figure>
-    <img src="filtering_1_desktop.png">
-    <figcaption>You can filter items by vaults, tags, favorites, or attachments.</figcaption>
-</figure>
+Choose **My Vault** for personal items. Expand an organization and select one of
+its vaults to see shared items. The heading above the list tells you which
+collection you're browsing.
 
 ## Filtering By Tags
 
-[Tags](../vaults#tags) are a simple but powerful way to organize items by type,
-areas of use or any other criteria you can come up with. They also allow you to
-quickly discover items you have previously tagged! To list all items with a
-given tag, simply select it from the main menu under
-<span class="button"><i class="tags"></i> Tags</span>.
+Expand **Tags** and select a tag. Items with that tag can come from different
+vaults. To change the names, colors or order of your tags, open
+[Settings → Tags](../settings/#tags).
 
-You can learn more about how to create and manage tags in the
-[Vaults & Vault Items](../vaults#tags) section of the manual!
+{{ screenshot("filter", "The Design tag selected with matching items from the vaults") }}
 
 ## Favorites
 
-Your favorites are vault items that you use a lot or are especially important to
-you for some other reason. To list all your favorite vault items simply select
-the <span class="button"><i class="star"></i> Favorites</span> option from the
-main menu. Want to know how to add a vault item to your favorites? Check out the
-[Vaults & Vault Items](../vaults#favorites) section of the manual!
+Select the star on an item, then open **Favorites** in the menu to find it
+again. Select the star again to remove the item from this list.
 
 ## Recently Used Items
 
-For most users, it is not uncommon to only have a handful of passwords that are
-actually needed day-to-day. Wouldn't it be great to have a convenient way of
-listing these items with a single click? Why yes of course, and Padloc lets you
-do just that. To list your recently used vault items, select the
-<span class="button"><i class="clock"></i> Recently Used</span> option from the
-main menu, or pick it from the dropdown in the header of the list view.
+Choose **Recently Used** to find items you've used lately without remembering
+which vault they're in.
 
 ## Attachments
 
-Need to find that one document you stored in Padloc a while ago but forgot how
-you named it? Listing only the vault items that have attachments will make the
-search much easier! To do this, simply select the
-<span class="button"><i class="paperclip"></i> Attachments</span> option from
-the main menu or pick it from the dropdown in the header of the list view.
-
-To learn more about how to attach files to vault items, check out the
-[Vaults & Vault Items](../vaults#attachments) section of the manual!
+Choose **Attachments** to list items with files. Open an item and scroll to
+[Attachments](../vaults/#attachments) to view its files.
 
 ## Searching
 
-Last but not least, the free search is probably the simplest and most powerful
-tool to quickly find what you need. Simply click the
-<span class="button"><i class="search"></i></span> button and type away! Usually
-a couple of key strokes will narrow down the list enough to spot what you're
-looking for!
+Select the magnifying glass above the list and start typing. Search covers all
+your vaults, even if you started in a filtered list. Close search to return to
+the previous view.
 
-> **<i class="info-circle"></i>** For simplicity's sake, the full search always
-> searches **all** your items, regardless of whether you had a filter applied
-> when you started searching. Canceling the search will bring you right back to
-> where you started though.
-
-<figure>
-    <img src="filtering_2_desktop.png">
-    <figcaption>Searching is usually the fastest way to find what you need.</figcaption>
-</figure>
-
-> **<i class="lightbulb-on"></i> Protip**: For those who like keyboard
-> shortcuts: You can also use <span class="key">⌘</span> +
-> <span class="key">F</span> to jump straight into the search input! Press
-> <span class="key">Esc</span> to cancel the search.
+{{ screenshot("search", "Search results for portal across multiple vaults") }}
 
 Search matches item names, tags, field names, and field values. Matching is
 case-insensitive, and every space-separated search term must occur somewhere in

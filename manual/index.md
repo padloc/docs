@@ -6,4 +6,7 @@ description: A comprehensive description of all features in the Padloc app.
 hidePrevNext: true
 ---
 
-A comprehensive description of all basic and advanced features in Padloc.
+New to Padloc? [Create your account](create_account/) and
+[save your first login](vaults/#creating-vault-items). See
+[Layout & Navigation](layout-and-navigation/) to learn how to switch views and
+resize panes.

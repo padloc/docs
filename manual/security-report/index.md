@@ -5,14 +5,17 @@ icon: shield-check
 description: Find weak, reused, compromised, and expired credentials.
 ---
 
+{% from "components/screenshot.njk" import screenshot %}
+
 Open **Security Report** from the main menu to review potential problems in your
 vault items. Availability depends on your account or organization's enabled
 features.
 
-<figure>
-    <img src="report_desktop.png" alt="Security Report with sections for weak, reused, compromised passwords, and expired items.">
-    <figcaption>The report groups findings by the kind of action needed.</figcaption>
-</figure>
+Use the tabs above the categories to choose **All**, **My Vault** or an
+organization when available. Choose a category to see its results alongside the
+counts on a wide screen or on the next screen on a phone.
+
+{{ screenshot("report", "Weak Passwords selected beside the list of affected items") }}
 
 ## Understanding Results
 
@@ -27,13 +30,14 @@ features.
     [expiration period](../vaults/#expiration-period) you set for them. Review
     the credential and update the item after changing it at the service.
 
-Each category previews up to five items. Select an item to open it, or use
-**Show All** when there are more results. The information button beside a
-category explains that check. When you belong to an organization, the report
-also offers filters for **All Vaults**, **My Vault**, and your organizations.
+Select a result to open the item and inspect the highlighted password or
+expiration time. For expired items, the age of the finding helps you decide
+which credential to update first.
 
-An item can appear in more than one category. **Nothing Found** means the check
-has no recorded findings; it is not a guarantee that an account is secure.
+{{ screenshot("expired", "Expired items with the time since each expiration") }}
+
+An item can appear in more than one category. A zero count means there are no
+recorded findings for that check in the selected scope.
 
 ## Choosing Checks
 

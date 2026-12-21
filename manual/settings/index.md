@@ -5,16 +5,13 @@ icon: cog
 description: A tour of the various features hidden under Settings.
 ---
 
-The **Settings** screen contains options for managing your account, your
-subscription and billing info and various other things.
+{% from "components/screenshot.njk" import screenshot %}
 
-## <i class="user"></i> Account
+Open **Settings** from the main menu or tap the cog on the phone navigation bar.
+Choose a section to see its controls. On narrow screens, use the back arrow to
+switch sections.
 
-To get to the account settings, select <span class="button"><i class="cog"></i>
-Settings</span> in the main menu, then <span class="button"><i class="user"></i>
-Account</span>. Here you can
-[update your display name](#change-your-display-name), [log out](#log-out) of
-your account or [delete](#deleting-your-account) it altogether.
+## Account
 
 ### Change Your Display Name
 
@@ -23,10 +20,7 @@ if you are a member of any [organizations](../orgs). To change your display
 name, simply enter the updated name, then click
 <span class="highlighted button">Save</span> to confirm the change.
 
-<figure>
-    <img src="settings_1_desktop.png">
-    <figcaption>You can change your display name in the account settings.</figcaption>
-</figure>
+{{ screenshot("account", "Account settings with email, display name and sign-out controls") }}
 
 ### Change Your Email Address
 
@@ -60,21 +54,9 @@ class="button">Delete Account</span>. You'll have to enter your master password,
 then confirm your choice by typing out the word "DELETE" and hitting
 <span class="red highlighted button">Delete</span>.
 
-## <i class="lock"></i> Security
+## Security
 
-To get to the security settings, select <span class="button"><i class="cog"></i>
-Settings</span> in the main menu, then <span class="button"><i class="lock"></i>
-Security</span>. Here you can
-[change your master password](#changing-your-master-password), manage sessions
-and MFA methods, and more.
-
-<figure>
-    <img src="settings_2_desktop.png">
-    <figcaption>
-        In the security settings you can change your master password,
-        manage sessions, MFA methods, and more.
-    </figcaption>
-</figure>
+{{ screenshot("security", "Security settings for automatic locking, biometric unlock and multi-factor authentication") }}
 
 ### Changing Your Master Password
 
@@ -115,10 +97,7 @@ new or untrusted device. It does not replace your master password.
 3. Follow the setup prompts and complete the verification step to activate it.
 4. Use the method's options menu to **Test** it or **Remove** it later.
 
-<figure>
-    <img src="mfa_desktop.png" alt="MFA method selection offering a hardware key or TOTP authenticator.">
-    <figcaption>Choose an MFA method supported by your device and server.</figcaption>
-</figure>
+{{ screenshot("mfa", "Adding a second authentication method") }}
 
 The authenticator for your Padloc account needs to be accessible while Padloc is
 locked. Storing codes for other services in
@@ -137,10 +116,10 @@ master password without an MFA challenge. Remove a lost or unrecognized device
 using its trash button. Review both lists: removing trust and revoking a session
 serve different purposes.
 
-<figure>
-    <img src="security_desktop.png" alt="Security settings showing auto lock, biometric support, MFA, and active sessions.">
-    <figcaption>Review authentication methods and signed-in devices in the security settings.</figcaption>
-</figure>
+A checkmark identifies **Current Session** and **Current Device**. Compare the
+last activity and location before removing access. The location may be unknown.
+
+{{ screenshot("notifications", "Session and device details above report checks and email notifications") }}
 
 ### Security Report Checks
 
@@ -155,50 +134,36 @@ Under **Email Notifications**, choose whether to receive messages about **Failed
 Login Attempts** and **New Logins (on new or untrusted devices)**. These options
 control notifications; they do not change your MFA methods.
 
-## <i class="tv-retro"></i> Display
+## Display
 
-The display settings allow you to make various adjustments to Padloc's
-appearance and user experience. To get to the display settings, select
-<span class="button"><i class="cog"></i> Settings</span> in the main menu, then
-<span class="button"><i class="tv-retro"></i> Display</span>.
-
-<figure>
-    <img src="settings_3_desktop.png">
-    <figcaption>
-        The display settings allow you to make various adjustments to Padloc's
-        appearance and user experience.
-</figcaption>
-</figure>
+{{ screenshot("display", "Display settings with separate list and detail controls") }}
 
 ### Theme
 
-The cool kids are all about dark mode these days, and Padloc now has a dark
-theme as well 🥷! To change the current theme, go to the
-[display settings](#display), then select the desired theme from the dropdown in
-the box labeled "Theme". Currently you can choose between 3 options: **light**
-and **dark**, which are self-explanatory, and **auto**, the default. Setting the
-theme to **auto** will select the preferred theme based on the settings of your
-browser and operating system.
+Choose **Light**, **Dark** or **System**. System follows changes to your device
+appearance. The appearance control in the main menu also lets you switch themes.
 
-> **<i class="lightbulb-on"></i> Did you know?** You can also switch between
-> themes by clicking the <span class="button"><i class="eclipse"></i></span> on
-> the bottom of the main menu! (And a little bird told me that you can do the
-> same on this very page 😎)
+### List View
+
+Turn off **Show Fields** to fit more items on screen. Compact rows keep the item
+name and vault visible. Open an item to see its fields. Turn **Show Fields**
+back on to copy values from the list.
+
+{{ screenshot("compact", "Compact vault rows with field previews turned off") }}
 
 ### Favicons
 
-Padloc can use the URLs fields stored in your vault items to find and display
-website icons for them. You can disable this behavior by deselecting the button
-labeled <span class="button">Enable Favicons <i class="toggle-on"></i></span>
+**Enable Favicons** loads website icons for items with a URL. Turn this off to
+use generic item icons.
 
 ### Reveal Masked Fields On Hover
 
-If <span class="button">Reveal On Hover <i class="toggle-on"></i></span> is
-enabled, masked fields such as passwords or credit card numbers will be unmasked
-when you move your mouse over them. Disable this option if you would rather use
-an explicit button.
+**List View** and **Detail View** each have a **Reveal Masked Fields on Hover**
+switch. For example, leave it off for list rows and enable it for details if you
+only want to reveal a password after opening its item. On touchscreens use the
+field's reveal control.
 
-## <i class="tags"></i> Tags
+## Tags
 
 Open **Settings → Tags**, or choose **Manage Tags** from the Tags menu in the
 sidebar, to organize tags across your account.
@@ -216,12 +181,12 @@ items cannot be renamed or deleted through this screen.
 its items. In the **Unlisted** section, choose **Remove From Unlisted** to show
 it again.
 
-<figure>
-    <img src="tags_desktop.png" alt="Tag settings with existing tags, color controls, and an Unlisted section.">
-    <figcaption>Manage tag order, colors, names, and visibility in one place.</figcaption>
-</figure>
+The count beside each tag shows how many items use it. The menu remains
+available even when the count is zero.
 
-## <i class="screwdriver-wrench"></i> Tools
+{{ screenshot("tags", "Colored tags with usage counts, menus and the Unlisted section") }}
+
+## Tools
 
 ### Importing Data
 
@@ -245,20 +210,12 @@ formats are:
     Exports are protected by a password which you'll have to provide during the
     import process.
 
-Here is how to import data into Padloc:
+1. Open **Settings → Tools**, choose **Import** and select your file.
+2. Check the detected format. Enter the export password if the file is
+   encrypted. For CSV files, review the [column mappings](#csv-import-options).
+3. Choose the **Target Vault**, check the item count and select **Import**.
 
-1. Go to <span class="button"><i class="cog"></i> Settings</span> /
-   <span class="button"><i class="screwdriver-wrench"></i> Tools</span>
-2. Click <span class="button"><i class="file-import"></i> Import...</span>
-3. Select the file you want to import.
-4. Padloc should automatically recognize the file as a CSV file and select the
-   appropriate format. If it is an **Encrypted Padloc Export**, you'll now be
-   asked for a password. If you're importing a **CSV file** you can now
-   configure the [CSV import options](#csv-import-options).
-5. Select the <span class="button">Target Vault
-   <i class="caret-down"></i></span> you want to import the data into.
-6. Click <span class="highlighted button">Import [x] Items</span> to complete
-   the process.
+{{ screenshot("tools", "Tools with Import and Export actions") }}
 
 ### CSV Import Options
 
@@ -267,10 +224,7 @@ open format, and their structure can vary significantly depending on where you
 exported them from. In order to properly process the data in your CSV file,
 Padloc needs some additional info from you.
 
-<figure>
-    <img src="import_1_desktop.png">
-    <figcaption>Padloc's powerful CSV import allows you to import data from all kinds of sources.</figcaption>
-</figure>
+{{ screenshot("import", "CSV import with header, name, tag and field mapping controls") }}
 
 #### 1. Does the first row contain field names?
 
@@ -343,13 +297,8 @@ Here is how you export your data from Padloc:
    master password but should be sufficiently strong. The app will warn you if
    you choose a password that is considered too weak.
 
-<blockquote class="orange">
-    <strong><i class="exclamation-triangle"></i> Warning:</strong> Exporting to CSV
-    format will save your data without encryption of any kind which means it can be
-    read by anyone. We strongly recommend selecting **Encrypted Container** instead.
-</blockquote>
+> Anyone with the CSV file can read its contents. Choose **Encrypted Container**
+> for a protected backup and keep the export password somewhere you can access
+> if you're locked out.
 
-<figure>
-    <img src="export_1_desktop.png">
-    <figcaption>The export dialog will let you choose the vault you'd like to export.</figcaption>
-</figure>
+{{ screenshot("export", "Exporting My Vault as a password-protected encrypted container") }}
