@@ -23,6 +23,9 @@ it.
 
 {{ screenshot("unlock", "Unlock screen with the signed-in email and master password field", 375, 667) }}
 
+If the password is incorrect, a warning appears above **Unlock**. Check the
+account shown under **Logged In As** and try again.
+
 Locking keeps you signed in. [Log Out](../settings/#log-out) removes the local
 account data and requires a new login.
 
@@ -32,9 +35,10 @@ On the unlock screen, open the **…** menu next to your email address and choos
 **Forgot Password**. After repeated unsuccessful login attempts, Padloc also
 offers **Recover Account**. Recovery requires email verification and a new
 master password, but it cannot decrypt the contents of your existing private
-vault. Those contents are permanently lost. Shared organization access is
-suspended until membership is confirmed again; if you own an organization, its
-members also need reconfirmation.
+vault. Those contents are permanently lost. Access to shared vaults is suspended
+until the Space owner
+[reconfirms your membership](../orgs/#suspending-and-un-suspending-members). If
+you own a Space, you'll need to reconfirm its members too.
 
 Before recovering, check whether you still have an unlocked device or an
 [exported backup](../settings/#exporting-data) from which to preserve or restore

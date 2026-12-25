@@ -170,6 +170,9 @@ i.book,
 i.note {
     --icon: url("../icons/note.svg");
 }
+i.space {
+    --icon: url("../icons/space.svg");
+}
 i.org,
 i.users {
     --icon: url("../icons/org.svg");

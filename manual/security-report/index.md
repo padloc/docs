@@ -8,12 +8,12 @@ description: Find weak, reused, compromised, and expired credentials.
 {% from "components/screenshot.njk" import screenshot %}
 
 Open **Security Report** from the main menu to review potential problems in your
-vault items. Availability depends on your account or organization's enabled
-features.
+vault items. Availability depends on the features enabled for your account or
+Space.
 
-Use the tabs above the categories to choose **All**, **My Vault** or an
-organization when available. Choose a category to see its results alongside the
-counts on a wide screen or on the next screen on a phone.
+Use the tabs above the categories to choose **All**, **My Vault** or a Space
+when available. Choose a category to see its results alongside the counts on a
+wide screen or on the next screen on a phone.
 
 {{ screenshot("report", "Weak Passwords selected beside the list of affected items") }}
 

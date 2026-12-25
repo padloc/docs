@@ -21,9 +21,10 @@ an account, Padloc takes you through login instead.
 
 When prompted, check your inbox for a verification code. Enter it in Padloc. If
 the message doesn't arrive, check the address you entered and your spam folder.
-If you're joining an organization, use the address that received the invitation.
-The [invitation code](../orgs/#adding-new-members) comes separately from the
-owner.
+
+If you're joining a Space, use the address that received the invitation. After
+signup, [accept the invite](../orgs/#accepting-an-invite) with the separate
+confirmation code from the Space owner.
 
 {{ screenshot("verification", "Email Authentication showing the request subject and six-digit code field", 800, 650) }}
 

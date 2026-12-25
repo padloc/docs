@@ -13,8 +13,8 @@ left.
 
 ## Filtering By Vaults
 
-Choose **My Vault** for personal items. Expand an organization and select one of
-its vaults to see shared items. The heading above the list tells you which
+Choose **My Vault** for personal items. Expand a Space and select one of its
+vaults to see shared items. The heading above the list tells you which
 collection you're browsing.
 
 ## Filtering By Tags

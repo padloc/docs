@@ -16,8 +16,8 @@ switch sections.
 ### Change Your Display Name
 
 Your display name is what other Padloc users will see next to your email address
-if you are a member of any [organizations](../orgs). To change your display
-name, simply enter the updated name, then click
+if you are a member of any [Spaces](../orgs/). To change your display name,
+simply enter the updated name, then click
 <span class="highlighted button">Save</span> to confirm the change.
 
 {{ screenshot("account", "Account settings with email, display name and sign-out controls") }}
@@ -28,9 +28,9 @@ In **Settings → Account**, replace the address in **Email** and click **Save**
 Enter your master password when prompted and complete verification of the new
 address. Use the new email address for future logins.
 
-> **Important:** Changing your email address suspends your membership in
-> organizations you do not own. Ask the organization owner to unsuspend you to
-> restore access to their shared vaults.
+> **Important:** Changing your email address suspends your membership in Spaces
+> you do not own. Ask each owner to
+> [restore your membership](../orgs/#suspending-and-un-suspending-members).
 
 ### Log Out
 
@@ -44,7 +44,7 @@ bring you back to the login screen.
 <blockquote class="red">
     <strong><i class="exclamation-triangle"></i> Important:</strong> Deleting your
     account will cancel any active subscriptions and permanently erase all your data
-    from Padloc, <strong>including all organizations owned by you and associated data</strong>.
+    from Padloc, <strong>including all Spaces you own and their shared vaults</strong>.
     This action is not reversible!
 </blockquote>
 

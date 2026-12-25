@@ -12,6 +12,8 @@ description:
 Padloc adapts to the width of your window. Rotating a tablet or narrowing a
 browser window can change which panes you see at once.
 
+In older versions and some screenshots, **Spaces** appear as **Organizations**.
+
 ## Desktop
 
 On a wide screen, the main menu stays open on the left. Choose a vault to see
@@ -34,17 +36,16 @@ On a narrow screen, Padloc shows one pane at a time. Tap an item to open its
 details. Tap the back arrow at the top left to return to the list.
 
 The bottom navigation bar gives you five shortcuts. From left to right, they
-open the **Menu**, **Vaults & Items**, **Organizations**, **Security Report**
-and **Settings**.
+open the **Menu**, **Vaults & Items**, **Spaces**, **Security Report** and
+**Settings**.
 
 {{ screenshot("phone", "Mobile item list with five navigation shortcuts along the bottom", 375, 667) }}
 
 ## Main menu
 
 Choose **All Vaults** to browse everything you can access, or **My Vault** for
-personal items. Expand an organization to open a shared vault. If you manage the
-organization, choose **Manage** to review
-[members and permissions](../orgs/#managing-access).
+personal items. Expand a Space to open a shared vault. If you manage the Space,
+choose **Manage** to review [members and permissions](../orgs/#managing-access).
 
 Use **Recently Used** or **Favorites** to get back to a login quickly. Expand
 **Tags** to [filter items](../search/#filtering-by-tags) across vaults, or
@@ -57,8 +58,7 @@ to the [Security Report](../security-report/),
 
 ### Bottom toolbar
 
-The expanded menu has three buttons along its bottom edge. From left to right,
-they work as follows.
+The expanded menu has these controls along its bottom edge.
 
 -   **Lock** locks Padloc immediately and keeps you signed in.
     [Unlock it](../locking-and-unlocking/) to access your vaults again.
@@ -67,6 +67,9 @@ they work as follows.
     Display**.
 -   **Sync** starts a sync with the server. If you just saved a login on another
     device, use this button to fetch the latest changes.
+-   **Invites** appears on the right when you have an invite to accept or a
+    membership to confirm. On a phone, the **Spaces** badge shows the same
+    [pending actions](../orgs/#finding-invites).
 
 ## Going back
 
@@ -84,7 +87,7 @@ Android handles the Back action.
 When two panes are visible, drag the divider between them. For example, drag it
 to the right to make room for longer item names, or to the left to give the
 selected item more space. Padloc remembers your preferred split separately for
-vault items, organization management and the Security Report.
+vault items, Space management and the Security Report.
 
 To resize with a keyboard, press **Tab** until the divider has focus. Use **←**
 and **→** for small adjustments, **Home** for the narrowest list or **End** for

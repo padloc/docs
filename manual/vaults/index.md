@@ -146,11 +146,29 @@ disable the login on the service. Use **Remove Expiration** to stop tracking it.
 
 ## Item History
 
-Scroll to **History** and choose a dated entry to inspect a previous version.
-Select **Restore** to bring it back, or cancel to keep the current version.
-Padloc retains up to ten previous versions per item.
+Open an item and scroll to **History**. The first save creates a single
+**Current Version**. Each edit moves the last version into history. Padloc keeps
+up to ten previous versions.
+
+A plus marks creation and a pencil marks an edit. A restore icon marks a version
+brought back from history. The main timestamp tells you when someone restored
+it. The date underneath identifies the version they chose.
+
+In a shared vault, look below each timestamp to see who made the change.
+**Unknown user** means Padloc couldn't identify the editor.
+
+### Comparing and restoring versions
+
+Select a previous version to compare it with the current one. Crossed-out text
+shows what restoring would replace or remove. The remaining text shows what
+you'd get back. **[no value]** and **[no tags]** mark empty entries.
 
 {{ screenshot("history", "A previous login version with Restore and Cancel controls") }}
+
+Choose **Cancel** to leave the item unchanged. To bring back the earlier name,
+tags and fields, select **Restore** and confirm. This creates a new current
+version. Restoring a saved password in Padloc doesn't change the password on the
+website.
 
 ## Attachments
 
@@ -169,5 +187,5 @@ files.
 
 ## Creating New Vaults
 
-Use [organization vaults](../orgs/#creating-vaults) to share a collection with
-other people. For personal organization within My Vault, use [tags](#tags).
+Use [shared vaults in a Space](../orgs/#creating-vaults) to share a collection
+with other people. To organize items in My Vault, use [tags](#tags).

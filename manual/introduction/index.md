@@ -28,8 +28,8 @@ how that works.
 ## Enter Padloc
 
 Start by [creating an account](../create_account/). Each saved login, card or
-note is an [item](../vaults/). Put private items in **My Vault**. Use an
-[organization](../orgs/) when other people need access to the same items.
+note is an [item](../vaults/). Put private items in **My Vault**. Use a
+[Space](../orgs/) when other people need access to the same items.
 
 See [Layout & Navigation](../layout-and-navigation/) for a tour of the main menu
 and the desktop, tablet and phone layouts.

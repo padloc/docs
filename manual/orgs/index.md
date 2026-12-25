@@ -1,29 +1,41 @@
 ---
-title: Organizations & Shared Vaults
+title: Spaces & Shared Vaults
 weight: 4
-icon: users
-description:
-    How to create and manage organizations and share data via shared vaults.
+icon: space
+description: How to create and manage Spaces and share data via shared vaults.
 ---
 
 {% from "components/screenshot.njk" import screenshot %}
 
-An organization lets you share vaults without sharing a master password. For
-example, give everyone in a household read access to a subscriptions vault and
-let two people update the logins.
+A Space lets people share vaults while keeping their own Padloc accounts and
+master passwords. For example, everyone in a household can read the logins in a
+subscriptions vault while only two people can update them.
 
-Expand the organization in the main menu and choose **Manage**. On a phone, the
-organization button is also available in the bottom bar. The management view is
-available to owners and admins. Choose **Members**, **Vaults** or **Groups** to
-change what you're managing. Use the magnifying glass to narrow a long list.
+Got an invitation? [Accept your invite](#accepting-an-invite). If you own the
+Space, [send an invite](#adding-new-members) and then
+[confirm membership](#confirming-membership) once the recipient accepts.
 
-## Creating an organization
+<span id="creating-an-organization"></span>
 
-Choose **New Organization** in the menu. Follow any plan or billing prompts for
-your account. When asked for a name, choose one your members will recognize and
-select **Create**. Available features depend on your plan and server.
+## Creating a Space
 
-{{ screenshot("new-org", "Create Organization with a name field and Create and Cancel buttons") }}
+Open the main menu and choose **Create Shared Space**. If you already belong to
+a Space, choose **New Space**. You can own a Space even if you're a regular
+member of another one. Creation depends on your plan and server settings.
+
+On a phone, if you don’t manage any Spaces yet, you can also tap **Spaces** in
+the bottom bar and choose **Create Shared Space** when available.
+
+Enter a name people will recognize and select **Create Space**.
+
+## Opening a Space
+
+Expand the Space in the main menu to see your shared vaults. If no vaults are
+listed, ask the owner or an admin to [grant you access](#managing-access).
+
+Owners and admins can choose **Manage** under the Space or use **Spaces** in the
+bottom bar on a phone. Choose **Members**, **Vaults** or **Groups** and use the
+magnifying glass to narrow a long list.
 
 ## Members
 
@@ -35,45 +47,70 @@ the person to see the full list if a row is shortened.
 
 ### Roles
 
--   The **owner** manages invitations, membership, roles and organization
-    settings.
+-   The **owner** manages invitations, membership, roles and Space settings.
 -   **Admins** manage groups, shared vaults and access.
 -   **Members** use the vaults assigned to them directly or through groups.
 
 A management role and permission to read a vault are separate. Check the vault
 assignments before sharing anything sensitive.
 
+<span id="step-1%3A-send-invite"></span>
+
 ### Adding New Members
 
-#### Step 1: Send Invite
-
-As owner, select the envelope to open **Invites**, then choose **+**. Enter up
-to 50 email addresses separated by commas or spaces and select **Submit**.
+As the Space owner, open **Manage**, select the envelope to open **Invites** and
+choose **+**. Enter up to 50 email addresses separated by commas or spaces and
+select **Submit**.
 
 {{ screenshot("invite", "Invite New Members with an email field and recipient counter") }}
 
-Select an invitation to see its confirmation code and remaining time. Give each
-recipient their own code through a separate channel, such as a phone call. Use
-**Resend** if needed, or **Delete** to withdraw an invitation.
+Open each invitation to see its confirmation code and time remaining. Padloc
+emails the link to the recipient. Give each person their own code separately,
+for example by phone. If the invite expires, choose **Resend** and share the new
+code. Choose **Delete** to withdraw an invitation.
 
-{{ screenshot("invitation", "A pending invitation with its confirmation code and expiration time") }}
+<span id="step-2%3A-accept-the-invite"></span>
 
-#### Step 2: Accept The Invite
+### Accepting an invite
 
-The recipient follows the email link, signs in with the invited address or
-[creates an account](../create_account/), then enters the code provided by the
-owner.
+1. Follow the link in the invitation email. Sign in with the address that
+   received the invite or [create an account](../create_account/) with that
+   address.
+2. In the **Invite** dialog, check the sender's name, email and Space. Ask the
+   owner for the confirmation code. If you verified your email during signup,
+   that verification code was only for setting up your account.
+3. Enter the owner's code and choose **Accept Invite**. The owner still needs to
+   [confirm your membership](#confirming-membership). Padloc will notify you
+   when you're added.
 
-#### Step 3: Confirm Membership
+Choose **Not Now** to close the dialog without declining. You can reopen it from
+the email or [find it in Padloc](#finding-invites) before it expires.
 
-Return to **Invites**, open the accepted invitation and check the email before
-choosing **Add Member**. Accepting the email alone doesn't finish enrollment.
+<span id="step-3%3A-confirm-membership"></span>
 
-#### Step 4: Adjust Role and Permissions
+### Confirming membership
 
-Open the person under **Members**. Use **Groups** to add them to a group or
-**Vaults** to assign direct access. Save your changes. Reserve admin rights for
-people who need to manage the organization.
+As the owner, open the **Accepted** invitation. The recipient's name, if
+available, and email now appear in place of the code. Check the address and
+Space, then choose **Add Member**.
+
+<span id="step-4%3A-adjust-role-and-permissions"></span>
+
+Padloc opens the new member's details. Use **Groups** to add them to a group or
+**Vaults** to assign direct access. Save your changes. Joining a Space alone
+doesn't grant access to its vaults.
+
+### Finding invites
+
+When you need to act, an envelope appears at the bottom right of the expanded
+menu. Its count includes invites you can accept and memberships you can confirm
+as an owner. Expired invites don't count. Select the envelope to open a single
+invite or choose one from the list. On a phone, tap **Spaces** in the bottom bar
+and select the invite. Its badge counts the same actions.
+
+To check an invite you sent, open **Manage → Invites** for that Space. The
+envelope there counts only invites awaiting your confirmation in that Space. The
+full list also shows invites waiting for a response and expired invites.
 
 ### Deleting Members
 
@@ -84,7 +121,7 @@ remove their membership. Their personal Padloc account remains intact.
 
 As owner, choose **… → Suspend** to pause access. To restore access, choose
 **Unsuspend**. Complete the membership confirmation process with the member and
-confirm the accepted request under **Invites**.
+choose **Confirm** on the accepted request under **Invites**.
 
 ### Make Someone an Admin
 
@@ -95,7 +132,7 @@ return them to regular membership.
 
 Open the intended owner's member record, choose **… → Make Owner** and check the
 recipient carefully before confirming. The new owner takes control of membership
-and organization settings.
+and Space settings.
 
 ## Vaults
 
@@ -169,45 +206,47 @@ Rename** to change the group's name.
 ### Deleting Groups
 
 Choose **… → Delete** and confirm. Review access afterward. Members keep
-permissions assigned separately and remain in the organization.
+permissions assigned separately and remain in the Space.
 
 ### Duplicating Groups
 
 Choose **… → Duplicate**. Give the copy a distinct name, check both its members
 and vault permissions, and save.
 
-## Renaming Your Organization
+<span id="renaming-your-organization"></span>
 
-As owner, open the cog beside the organization name and choose **Change
-Organization Name**. This is separate from your personal settings.
+## Renaming your Space
 
-{{ screenshot("org-settings", "Organization settings for key rotation, renaming and deletion") }}
+As owner, open the cog beside the Space name and choose **Change Space Name**.
+This is separate from your personal settings.
 
 ## Rotating Cryptographic Keys
 
 If you suspect the owner's keys were compromised, review **Rotate Cryptographic
-Keys** in organization settings. Rotation suspends every other member. Plan to
+Keys** in Space settings. Rotation suspends every other member. Plan to
 [reconfirm their memberships](#suspending-and-un-suspending-members) before
 proceeding.
 
-## Deleting An Organization
+<span id="deleting-an-organization"></span>
 
-Choose **Delete Organization** in organization settings and follow the
-confirmation prompts. This permanently erases the organization's shared vaults
-and data. Members keep their own accounts and private vaults.
+## Deleting a Space
+
+Choose **Delete Space** in Space settings and follow the confirmation prompts.
+This permanently erases the Space's shared vaults and data. Members keep their
+own accounts and private vaults.
 
 ## Directory Sync
 
-When available for your organization, **Settings → Directory Sync** connects a
+When available for your Space, **Settings → Directory Sync** connects a
 SCIM-compatible identity provider to Padloc to synchronize members and groups.
-This is an organization setting, separate from your personal account settings.
+This is a Space setting, separate from your personal account settings.
 
-The organization owner can select **Enable Directory Sync** and confirm the
-prompt. Padloc then displays a **Tenant URL** and **Secret Token**. Click either
-value to copy it and use it in your identity provider's SCIM provisioning
+The Space owner can select **Enable Directory Sync** and confirm the prompt.
+Padloc then displays a **Tenant URL** and **Secret Token**. Click either value
+to copy it and use it in your identity provider's SCIM provisioning
 configuration. Treat the token as a credential and keep it private.
 
 Directory sync requires support and configuration on the Padloc server as well
 as in the identity provider. Feature availability can vary by plan or hosting
-setup. Disabling it stops automatic synchronization and provisioning of members;
-it does not replace the vault access permissions described above.
+setup. Disabling it stops automatic synchronization and provisioning of members.
+Review vault permissions separately.
